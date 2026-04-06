@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מדריך למשתמש חדש - מערכת הציטוטים והפתקים</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #f4f7f9;
+            color: #334155;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5 {
+            color: #0f172a;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Status Boxes */
+        .status-box {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            border: 1px solid transparent;
+        }
+        .status-icon {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            margin-top: 2px;
+        }
+        
+        .status-must {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+            color: #166534;
+        }
+        .status-must .status-icon { color: #22c55e; }
+
+        .status-info {
+            background-color: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1e3a8a;
+        }
+        .status-info .status-icon { color: #3b82f6; }
+
+        .status-warning {
+            background-color: #fefce8;
+            border-color: #fef08a;
+            color: #854d0e;
+        }
+        .status-warning .status-icon { color: #eab308; }
+
+        .status-error {
+            background-color: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+        .status-error .status-icon { color: #ef4444; }
+
+        .status-tip {
+            background-color: #faf5ff;
+            border-color: #e9d5ff;
+            color: #581c87;
+        }
+        .status-tip .status-icon { color: #a855f7; }
+
+        /* Media Embeds */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 24px 0;
+            border: 1px solid #e2e8f0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Improved Iframes for Images */
+        .doc-figure {
+            margin: 24px 0;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .doc-figure iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .doc-figure figcaption {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: #64748b;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .infographic-container iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+            border-radius: 12px;
+        }
+
+        /* Code & Lists */
+        .code-snippet {
+            font-family: monospace;
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #ea580c;
+            font-weight: 600;
+            direction: ltr;
+            display: inline-block;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        /* Sidebar Navigation */
+        .toc-link {
+            display: block;
+            padding: 8px 16px;
+            color: #64748b;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            border-right: 3px solid transparent;
+        }
+        .toc-link:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+        .toc-link.active {
+            background: #eff6ff;
+            color: #2563eb;
+            border-right-color: #2563eb;
+            font-weight: 600;
+        }
+        
+        /* Accordion for Q&A */
+        .qa-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: white;
+        }
+        .qa-question {
+            font-weight: 600;
+            padding: 16px;
+            color: #0f172a;
+            border-bottom: 1px solid #f1f5f9;
+            background: #f8fafc;
+            border-radius: 8px 8px 0 0;
+        }
+        .qa-answer {
+            padding: 16px;
+            color: #475569;
+        }
+
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-10 px-6 md:px-12 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600 rounded-full opacity-10 blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="bg-white/5 rounded-xl border border-white/10 shadow-sm flex-shrink-0 overflow-hidden" style="width: 120px; height: 120px;">
+                    <iframe src="https://drive.google.com/file/d/1sNCq8amXJ5dq0wrVhW6RRfUGjOHaI6H_/preview" style="width: 100%; height: 100%; border: none;" title="סמל המערכת"></iframe>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold">מדריך למשתמש חדש</h1>
+            </div>
+            <p class="text-slate-300 text-lg md:text-xl max-w-2xl">ליווי מלא להתקנה, הגדרה והפעלה של אפליקציית הציטוטים ופתקי המחקר המבוססת על Google Sheets ובינה מלאכותית.</p>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row gap-8 py-8 px-6 md:px-12 flex-1">
+        
+        <!-- Sidebar Navigation (Sticky) -->
+        <aside class="w-full md:w-1/4 shrink-0 hidden md:block">
+            <div class="sticky top-8 bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 border-b pb-2">תוכן עניינים</h3>
+                <nav class="space-y-1" id="toc-nav">
+                    <a href="#quick-start" class="toc-link">🚀 התחלה מהירה (יצירת עותק)</a>
+                    <a href="#video-guide" class="toc-link">🎥 הדרכת וידאו</a>
+                    <a href="#intro" class="toc-link">מה המערכת עושה?</a>
+                    <a href="#main-screen" class="toc-link">הכרת המסך הראשי</a>
+                    <a href="#concepts" class="toc-link">הבנת ה-AI (בלוקים ופרומפטים)</a>
+                    <a href="#api-keys-guide" class="toc-link">הפקת מפתחות API</a>
+                    <a href="#checklist" class="toc-link">צ'קליסט הפעלה ראשונה</a>
+                    <a href="#important-features" class="toc-link">יכולות נסתרות וחשובות</a>
+                    <a href="#gpts-guide" class="toc-link">🤖 כלי ה-GPTS הייעודי</a>
+                    <a href="#dont-delete" class="toc-link">מה אסור למחוק?</a>
+                    <a href="#troubleshooting" class="toc-link">פתרון בעיות נפוצות</a>
+                    <a href="#infographic" class="toc-link">סיכום ויזואלי</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="w-full md:w-3/4">
+
+            <!-- Section: Quick Start & Copy Link -->
+            <section id="quick-start" class="content-section border-t-4 border-t-green-500">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span>🚀</span> התחלה מהירה: צאו לדרך ב-4 שלבים
+                </h2>
+                
+                <div class="status-box status-must shadow-sm">
+                    <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <div>
+                        <h4 class="font-bold text-lg mb-1">יצירת העותק האישי שלכם</h4>
+                        <p class="mb-3">אין צורך לפתוח קובץ מקור ולחפש אפשרות העתקה בתפריט. הקישור הבא יציג לכם מיד מסך המבקש את אישורכם ליצירת עותק אישי ב-Drive שלכם. <strong>זהו הקובץ שעליו תעבדו.</strong></p>
+                        <a href="https://docs.google.com/spreadsheets/d/1czHA-h54VmN6XgMdWkTLqj8nXOB8DZZ3TnIg2X_j0jY/copy" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg shadow transition">לחצו כאן ליצירת עותק המערכת</a>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="font-bold text-slate-700 mb-1">שלב 1: אישור ועותק</div>
+                        <p class="text-sm text-slate-600">לחצו על הכפתור הירוק למעלה. אם תתבקשו, התחברו לחשבון ה-Google שלכם ואשרו את ההעתקה.</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="font-bold text-slate-700 mb-1">שלב 2: הגדרת מפתחות</div>
+                        <p class="text-sm text-slate-600">פתחו את עורך הקוד דרך תפריט Extensions ולאחר מכן Apps Script והזינו את מפתחות ה-API שלכם (מוסבר בהמשך).</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="font-bold text-slate-700 mb-1">שלב 3: אישור הרשאות</div>
+                        <p class="text-sm text-slate-600">חזרו לגיליון והפעילו את האפליקציה. גוגל תבקש לאשר הרשאות. חפשו את כפתור "Advanced".</p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div class="font-bold text-slate-700 mb-1">שלב 4: בדיקה ראשונה</div>
+                        <p class="text-sm text-slate-600">בממשק האפליקציה, העלו קובץ PDF, הדביקו ציטוט ולחצו על "תרגום בלבד" כדי לוודא חיבור תקין ל-AI.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section: Video Guide -->
+            <section id="video-guide" class="content-section">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                    <svg class="w-7 h-7 text-red-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                    הדרכת וידאו: תהליך ההתקנה בעיניים
+                </h2>
+                <p class="mb-6 text-slate-600">מומלץ לצפות בסרטון הקצר הזה המדגים את כל השלבים - מקבלת העותק, דרך מפתחות ה-API, ועד בדיקת האפליקציה.</p>
+                
+                <div class="video-container">
+                    <iframe src="https://drive.google.com/file/d/1vW-iL6AFvLiyCDs-tUyzRMh5hilL8ASo/preview" allow="autoplay; encrypted-media" allowfullscreen title="סרטון הדרכה למשתמש חדש"></iframe>
+                </div>
+            </section>
+
+            <!-- Section: Intro -->
+            <section id="intro" class="content-section">
+                <h2 class="text-2xl font-bold mb-4">מה האפליקציה הזו עושה בכלל?</h2>
+                <p class="mb-4">זהו כלי עבודה חכם המיועד לסייע בעבודה אקדמית ומחקרית. המערכת פועלת על גבי Google Sheets, ומספקת ממשק נוח לניהול המאמרים והציטוטים שלכם, כולל חיבור לבינה מלאכותית המקצרת משמעותית את זמני העיבוד.</p>
+                
+                <div class="status-box status-info">
+                    <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <h4 class="font-bold mb-1">האפליקציה מאפשרת לכם:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            <li>לנהל רישום מסודר של מאמרים כולל העלאת קובצי PDF.</li>
+                            <li>להדביק ציטוטים מדויקים מתוך המאמרים ולהוסיף להם הערות אישיות.</li>
+                            <li><strong>לתרגם ולתייג אוטומטית</strong> בעזרת AI לפי מילות מפתח, נושאים ומהות אקדמית.</li>
+                            <li>לייבא ציטוטים מתוך קובצי PDF מסומנים (חילוץ טקסט מודגש בצבע).</li>
+                            <li>לשמור הכל כמאגר נתונים מסודר בגיליון, המוכן לייצוא כטבלאות או כטקסט רציף לכתיבת המחקר.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Main Screen Layout -->
+            <section id="main-screen" class="content-section">
+                <h2 class="text-2xl font-bold mb-6">איך נראה המסך הראשי של המערכת?</h2>
+                <p class="mb-6 text-slate-600">המערכת לא נפתחת כממשק צדדי קטן, אלא כאפליקציה רחבה עם מסך ראשי מלא המחולק ל-3 אזורים (פאנלים) עיקריים שמרכזים את כל תהליך העבודה:</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card border-t-4 border-t-blue-500">
+                        <div class="font-bold text-lg mb-2 text-blue-900">1. ניהול המאמר (צד ימין)</div>
+                        <p class="text-sm text-slate-600">כאן תבחרו או תעלו קובץ PDF של המאמר הנוכחי. תוכלו לקבוע את כותרת המאמר, למשוך את כותרות הפרקים מתוכו, ולנהל את מאגר התגיות הכללי ששייך לאותו מאמר.</p>
+                    </div>
+                    <div class="feature-card border-t-4 border-t-purple-500">
+                        <div class="font-bold text-lg mb-2 text-purple-900">2. יצירת הערת מחקר (אמצע)</div>
+                        <p class="text-sm text-slate-600">לב המערכת. כאן תדביקו את הציטוט, תכתבו את ההערה שלכם, ותפעילו את כפתורי ה-AI (תרגום בלבד / תרגום ותיוג). כאן גם מאשרים ושומרים את התוצאה לגיליון.</p>
+                    </div>
+                    <div class="feature-card border-t-4 border-t-emerald-500">
+                        <div class="font-bold text-lg mb-2 text-emerald-900">3. היסטוריה וייצוא (צד שמאל)</div>
+                        <p class="text-sm text-slate-600">אזור המציג את כל הפתקים והציטוטים שכבר שמרתם בגיליון הנוכחי. מכאן תוכלו להעתיק אותם במרוכז, לייצא אותם להמשך עבודה או לחפש בהם.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Concepts (AI Blocks & Prompt Sheet) -->
+            <section id="concepts" class="content-section">
+                <h2 class="text-2xl font-bold mb-6">מושגי יסוד: הבנת המוח של המערכת</h2>
+                
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold mb-3 border-b pb-2 text-slate-800">א. ה-AI עובד ב"בלוקים", לא כמקשה אחת</h3>
+                    <p class="mb-4 text-slate-600">המערכת לא כובלת אתכם למנוע בינה מלאכותית יחיד. היא מתוכננת סביב <strong>שני בלוקים עצמאיים</strong>. לכל בלוק יש מפתח API משלו בהגדרות הסקריפט, מה שמאפשר לכם לבחור את המודל הנכון (והמחירון הנכון) לכל סוג משימה.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-1 h-full bg-blue-500"></div>
+                            <div class="font-bold text-blue-900 mb-1">הבלוק הראשי (Main Block)</div>
+                            <div class="text-xs text-slate-400 mb-3 font-mono break-all">AI_MAIN_BLOCK_API_KEY</div>
+                            <p class="text-sm text-slate-600">אחראי לעיבוד טקסטים שוטף: תרגום, תיוג, זיהוי כותרות. תצורת העבודה המקובלת היא שימוש במנוע <strong>OpenAI (GPT)</strong> בבלוק זה, בזכות הדיוק שלו בשפה אקדמית ובעברית.</p>
+                            <div class="mt-2 text-xs font-semibold text-slate-500 bg-slate-100 inline-block px-2 py-1 rounded">מפתח חובה</div>
+                        </div>
+                        
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-1 h-full bg-purple-500"></div>
+                            <div class="font-bold text-purple-900 mb-1">בלוק הייבוא (Import Block)</div>
+                            <div class="text-xs text-slate-400 mb-3 font-mono break-all">AI_IMPORT_QUOTES_BLOCK_API_KEY</div>
+                            <p class="text-sm text-slate-600">מיועד לפעולות ראייה ממוחשבת (Vision) כמו קריאת צילומי מסך של PDF וחילוץ טקסט שמסומן בצבע. תצורת העבודה המקובלת כאן היא מנוע <strong>Google (Gemini)</strong>.</p>
+                            <div class="mt-2 text-xs font-semibold text-slate-500 bg-slate-100 inline-block px-2 py-1 rounded">מפתח רשות (אך מומלץ)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-10">
+                    <h3 class="text-xl font-bold mb-3 border-b pb-2 text-slate-800">ב. גיליון הפרומפטים: טבלת התצורה (Config) שלכם</h3>
+                    <p class="mb-3 text-slate-600">גיליון <code class="code-snippet">ניהול_פרומטים_מותאמים</code> הנמצא בתחתית קובץ ה-Sheets אינו סתם רשימת טקסטים. זוהי <strong>טבלת הבקרה</strong> של האפליקציה.</p>
+                    
+                    <figure class="doc-figure">
+                        <iframe src="https://drive.google.com/file/d/1133VuCgeg1GytH9yAxo--Y7EXIaWXZ3R/preview" title="מראה הגיליונות בתחתית המסך"></iframe>
+                        <figcaption>אזור הגיליונות התחתון: העריכה מבוצעת אך ורק בגיליון "ניהול_פרומטים_מותאמים"</figcaption>
+                    </figure>
+
+                    <div class="status-box status-tip mt-4">
+                        <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        <div>
+                            <h4 class="font-bold mb-1">מונחים בטבלת הפרומפטים (בשפה פשוטה):</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li><strong>מנוע (Engine):</strong> החברה המספקת את הבינה המלאכותית (OpenAI, Google, Anthropic). דרך ממשק האפליקציה ניתן להחליף את המנוע של בלוק שלם.</li>
+                                <li><strong>מודל (Model):</strong> "המוח" הספציפי מבית אותה חברה (למשל, <code>gpt-4o-mini</code> או <code>gemini-2.5-flash</code>).</li>
+                                <li><strong>Fallback (גיבוי):</strong> במקרה שהמודל הראשי נכשל או עמוס, המערכת תנסה אוטומטית לעבור למודל הגיבוי המוגדר כדי לא לעצור את עבודתכם.</li>
+                                <li><strong>Model Mapping:</strong> מאפשר לייצר רשימה גמישה לבחירת המודלים מתוך התפריט באפליקציה עצמה.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold mb-3 border-b pb-2 text-slate-800">ג. אזהרת האבטחה של גוגל (האפליקציה לא אומתה)</h3>
+                    <p class="mb-3 text-slate-600">כשאתם מפעילים את הכלי בפעם הראשונה, סביר להניח שגוגל תציג חלון אזהרה בולט (לרוב באדום) עם טקסט בסגנון <em>"Google hasn't verified this app"</em>.</p>
+                    
+                    <div class="status-box status-warning">
+                        <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        <div>
+                            <h4 class="font-bold mb-1">זהו מצב תקין כיוון שזה עותק פרטי שלכם!</h4>
+                            <p class="text-sm mb-2">גוגל מזהה קוד (הסקריפט המצורף) שמבקש לגשת לגיליון שלכם. מכיוון שלא מדובר באפליקציה שיצאה רשמית בחנות של גוגל, אלא בעותק פרטי שהורדתם, גוגל מוודאת שאתם מודעים לכך.</p>
+                            <p class="text-sm font-bold">איך ממשיכים? חפשו בחלון האזהרה אפשרות להצגת "הגדרות מתקדמות" (למשל כפתור <strong>Advanced</strong>) ולחצו על הקישור להמשך הפרויקט (לרוב יצוין <strong>Go to Project</strong>).</p>
+                        </div>
+                    </div>
+
+                    <figure class="doc-figure">
+                        <iframe src="https://drive.google.com/file/d/1BqsG15nVVXtKD9a8pH3l-_09sLXLH4Zj/preview" title="הודעת האזהרה של גוגל"></iframe>
+                        <figcaption>דוגמה לאזהרה של גוגל. לוחצים על 'Advanced' ואז ממשיכים הלאה.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Section: HOW TO GET API KEYS -->
+            <section id="api-keys-guide" class="content-section bg-slate-50 border-slate-200">
+                <h2 class="text-2xl font-bold mb-6 text-slate-800">הפקת מפתחות API (והיכן להדביק אותם)</h2>
+                <p class="mb-8 text-slate-600">שלב זה מתבצע פעם אחת בלבד. נייצר את המפתחות ונדביק אותם בעורך הקוד של גוגל (Apps Script).</p>
+
+                <div class="status-box status-must mb-8">
+                    <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <div>
+                        <h4 class="font-bold mb-1">איפה שמים את המפתחות? (Project Settings)</h4>
+                        <p class="text-sm mb-2">מתוך הגיליון, נכנסים לתפריט <strong>Extensions</strong> ואז <strong>Apps Script</strong>. בעורך הקוד שנפתח, מקליקים על סמל <strong>גלגל השיניים (Project Settings)</strong>, גוללים למטה עד אזור <strong>Script Properties</strong> ושם מוסיפים את השמות המדויקים והערכים (המפתחות שהפקתם).</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-10">
+                    <figure class="doc-figure !m-0">
+                        <iframe src="https://drive.google.com/file/d/1dmEelp6meeuj5NOPe4zvL8qw3hC9ki0s/preview" title="פתיחת Apps Script"></iframe>
+                        <figcaption>1. פתיחת עורך הקוד מהתפריט העליון</figcaption>
+                    </figure>
+                    <figure class="doc-figure !m-0">
+                        <iframe src="https://drive.google.com/file/d/1MHWoDhEHvrxv1wRkW072dEpmV-GSyAIh/preview" title="מסך Script Properties"></iframe>
+                        <figcaption>2. אזור Script Properties בהגדרות הפרויקט</figcaption>
+                    </figure>
+                </div>
+
+                <div class="mb-12">
+                    <h3 class="text-xl font-bold text-blue-700 mb-4 flex items-center gap-2">
+                        יצירת מפתח מ-OpenAI (עבור הבלוק הראשי)
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">שם המשתנה להדבקה ב-Properties הוא: <code class="code-snippet font-bold text-black">AI_MAIN_BLOCK_API_KEY</code></p>
+                    <ol class="list-decimal list-inside space-y-6 text-slate-700">
+                        <li>
+                            היכנסו לאתר המפתחים של OpenAI, התחברו, ועברו ללשונית <strong>API keys</strong>.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1NUJVaI1FtxebNDIP7C9rhc5mcvOwJTW5/preview" title="עמוד ה-API Keys ב-OpenAI"></iframe></figure>
+                        </li>
+                        <li>
+                            לחצו <strong>Create new secret key</strong>, תנו שם למפתח ולחצו על יצירה.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1jth-RodaXJ17-ImbO74f7v3lgUaLoIOo/preview" title="יצירת מפתח חדש ב-OpenAI"></iframe></figure>
+                        </li>
+                        <li>
+                            <strong>העתיקו את המפתח מיד!</strong> המערכת לא תציג אותו שוב.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1Pk1Iq9_1VF5cW0VDAPGTcsRpkZkmubtr/preview" title="העתקת ושמירת המפתח"></iframe></figure>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="pt-8 border-t border-slate-200">
+                    <h3 class="text-xl font-bold text-purple-700 mb-4 flex items-center gap-2">
+                        יצירת מפתח מ-Google AI Studio (עבור בלוק הייבוא)
+                    </h3>
+                    <p class="text-sm text-slate-600 mb-4">שם המשתנה להדבקה הוא: <code class="code-snippet font-bold text-black">AI_IMPORT_QUOTES_BLOCK_API_KEY</code></p>
+                    <ol class="list-decimal list-inside space-y-6 text-slate-700">
+                        <li>
+                            באתר <strong>Google AI Studio</strong> בחרו ב-<strong>Get API key</strong>.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1H1eQ66lAig41xLp0RPGKWVgrEop3p5ba/preview" title="עמוד ה-API Keys ב-Google AI Studio"></iframe></figure>
+                        </li>
+                        <li>
+                            לחצו <strong>Create API key</strong> ואשרו את יצירת המפתח בפרויקט גוגל.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1HWCnvU5b-rS8Q9vNDo73kKJSt8tRgeZ7/preview" title="חלון יצירת מפתח בגוגל"></iframe></figure>
+                        </li>
+                        <li>
+                            העתיקו את המפתח והדביקו אותו בהגדרות הסקריפט תחת השם המתאים.
+                            <figure class="doc-figure"><iframe src="https://drive.google.com/file/d/1z8wTj4_e8g40e285hfk7vbGsGhix_-O-/preview" title="העתקת המפתח של גוגל"></iframe></figure>
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Section: Checklist -->
+            <section id="checklist" class="content-section">
+                <h2 class="text-2xl font-bold mb-4">צ'קליסט הפעלה ראשונה</h2>
+                <p class="mb-6 text-slate-600">זהו סדר הפעולות המומלץ. בצעו בדיקה קטנה לפני שתתחילו לעבוד על מחקר אמיתי.</p>
+                
+                <div class="space-y-4">
+                    <label class="checklist-item cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 mt-1 text-blue-600 rounded border-gray-300">
+                        <div class="flex-1">
+                            <span class="font-bold block text-lg text-slate-800">1. יצירת עותק אישי</span>
+                            <span class="text-sm text-slate-600">לחצו על הקישור הישיר שקיבלתם כדי לייצר עותק בחשבון שלכם. עבדו רק עליו.</span>
+                        </div>
+                    </label>
+                    
+                    <label class="checklist-item cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 mt-1 text-blue-600 rounded border-gray-300">
+                        <div class="flex-1">
+                            <span class="font-bold block text-lg text-slate-800">2. פתיחת עורך הקוד והזנת מפתחות</span>
+                            <span class="text-sm text-slate-600 block mb-2">דרך התפריט העליון, נווטו ל-Extensions ול-Apps Script, פתחו הגדרות והזינו את המפתחות שייצרתם ב-Script Properties תחת השמות המדויקים.</span>
+                        </div>
+                    </label>
+
+                    <label class="checklist-item cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 mt-1 text-blue-600 rounded border-gray-300">
+                        <div class="flex-1">
+                            <span class="font-bold block text-lg text-slate-800">3. הפעלה ואישור הרשאות</span>
+                            <span class="text-sm text-slate-600">חזרו לגיליון והפעילו את האפליקציה דרך תפריט או כפתור מובנה. עקפו את אזהרת גוגל ואשרו גישה.</span>
+                        </div>
+                    </label>
+
+                    <label class="checklist-item cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 mt-1 text-blue-600 rounded border-gray-300">
+                        <div class="flex-1">
+                            <span class="font-bold block text-lg text-slate-800">4. בדיקת תרגום בסיסית</span>
+                            <span class="text-sm text-slate-600">במסך האפליקציה: העלו PDF, הדביקו ציטוט, הוסיפו הערה ולחצו <strong>"תרגום בלבד"</strong>. ודאו שהתקבלה תשובה מנוע ה-AI.</span>
+                        </div>
+                    </label>
+
+                    <label class="checklist-item cursor-pointer">
+                        <input type="checkbox" class="w-5 h-5 mt-1 text-blue-600 rounded border-gray-300">
+                        <div class="flex-1">
+                            <span class="font-bold block text-lg text-slate-800">5. תיוג AI, מחזור מלא ושמירה</span>
+                            <span class="text-sm text-slate-600">לחצו עכשיו על <strong>"תרגום + תיוג AI"</strong>. לאחר מכן אשרו בשמירה לגיליון, ודאו שנוספה שורה בהיסטוריה.</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Section: Hidden Features -->
+            <section id="important-features" class="content-section">
+                <h2 class="text-2xl font-bold mb-6 text-slate-800">יכולות חשובות שכדאי להכיר</h2>
+                <p class="mb-6 text-slate-600">המערכת כוללת פונקציות חכמות המייעלות את תהליך המחקר, אך לעיתים לא מבחינים בהן מיד:</p>
+                
+                <div class="grid md:grid-cols-2 gap-4 mb-8">
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">📝 פתק ללא ציטוט</div>
+                        <p class="text-sm text-slate-600">הוספת תובנה מחקרית או סיכום כללי למאמר, מבלי להצמיד זאת לטקסט מקור או להעביר לעיבוד AI.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">📑 ניהול כותרות מאמר</div>
+                        <p class="text-sm text-slate-600">פעולת AI שמזהה ומושכת את תוכן העניינים של ה-PDF, על מנת שתוכלו לשייך ציטוטים לפרקים מוגדרים.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">📥 ייבוא מתקדם</div>
+                        <p class="text-sm text-slate-600">דרך פאנל "ניהול מאמר" ניתן לייבא טקסטים מקובצי TXT או חילוץ טקסט שממורקר בצבע מקובצי PDF באמצעות זיהוי תמונה.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">🏷️ תיוג ידני וסדר תגיות</div>
+                        <p class="text-sm text-slate-600">ניהול אוספי התגיות שלכם, והגדרת סדר הצגתם (למשל, קודם סוג המהות ואז הנושא).</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">🩺 מסך בדיקת מערכת (Health)</div>
+                        <p class="text-sm text-slate-600">בודק אוטומטית אם המפתחות והמנועים שהגדרתם פועלים ותקינים, ומתריע על חסרים בפרומפטים.</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
+                        <div class="font-bold mb-1">⚠️ תצוגת בעיות בטבלת פרומפטים</div>
+                        <p class="text-sm text-slate-600">אם יש בעיית תצורה בזמן הרצת AI (למשל מודל שגוי), תוקפץ חלונית המצביעה על הבעיה ומציעה גישה מהירה לתיקון.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-blue-200 shadow-sm rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-3 text-blue-900">אפשרויות העתקת פתקים</h3>
+                    <p class="text-sm text-slate-600 mb-4">דרך פאנל ההיסטוריה ניתן לאסוף ולסדר את הפתקים ב-4 מצבים שונים, תלוי בצורך שלכם:</p>
+                    <ul class="space-y-3">
+                        <li class="flex gap-3 items-start">
+                            <span class="bg-blue-100 text-blue-700 p-1 rounded mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg></span>
+                            <div><strong>העתק הכל (טקסט רציף):</strong> מפיק מסמך קריא ורציף מכל פתקי המאמר, מצוין להעברה למעבד התמלילים ולכתיבת המחקר.</div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="bg-blue-100 text-blue-700 p-1 rounded mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg></span>
+                            <div><strong>העתק הכל (פורמט עמודה J):</strong> מתאים להדבקה מסודרת חזרה למערכות טבלאיות או מאגרי נתונים אחרים (כמו אקסל).</div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="bg-blue-100 text-blue-700 p-1 rounded mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg></span>
+                            <div><strong>העתק לפי צבע (סינון):</strong> אם סיננתם תצוגה באפליקציה לצבע ספציפי (למשל, משפטי מפתח בצהוב), אפשרות זו תעתיק רק את הפתקים העונים על התנאי.</div>
+                        </li>
+                        <li class="flex gap-3 items-start">
+                            <span class="bg-blue-100 text-blue-700 p-1 rounded mt-0.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></span>
+                            <div><strong>העתק חדשים בלבד:</strong> מעתיק אך ורק את הפתקים שנוספו מאז פעולת הייצוא האחרונה, למניעת כפילויות בעבודה מתמשכת.</div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section: Custom GPTS -->
+            <section id="gpts-guide" class="content-section bg-gradient-to-bl from-slate-900 to-indigo-950 text-white border-0 shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-indigo-500 rounded-full opacity-20 blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold mb-4 flex items-center gap-3 text-white">
+                        <span class="text-4xl">🤖</span> כלי עזר משלים: GPTS מעצב הפרומפטים
+                    </h2>
+                    <p class="mb-6 text-indigo-100 text-lg">כדי שלא תצטרכו להסתבך עם הגדרות ואילוצי טבלאות באופן ידני, בנינו מודל GPT ייעודי המסייע להגדיר ולנסח את חוקיות הפרומפטים והתגיות עבור המערכת בצורה אקדמית ומדויקת.</p>
+                    
+                    <div class="status-box bg-white/10 border-white/20 text-white mb-8">
+                        <svg class="status-icon text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div>
+                            <h4 class="font-bold mb-1">הבהרה חשובה:</h4>
+                            <p class="text-sm text-indigo-100">מודל ה-GPTS הזה הוא כלי חיצוני ו<strong>אינו המקום בו מעבדים או מתרגמים את המאמרים עצמם</strong>. הוא פועל אך ורק כיועץ ליצירת <u>הגדרות (Configuration)</u>. את התוצרים שהוא יפיק עבורכם - תעתיקו בחזרה למערכת Sheets שלכם.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold mb-4 border-b border-white/20 pb-2">מה ה-GPTS יודע לעשות?</h3>
+                    <div class="grid md:grid-cols-2 gap-5 mb-8">
+                        <div class="bg-indigo-900/50 p-5 rounded-xl border border-indigo-500/30">
+                            <div class="font-bold text-lg mb-2 text-indigo-200">מצב 1: בניית שורות לטבלת הפרומפטים</div>
+                            <p class="text-sm text-indigo-100/80 mb-3">המודל ישאל אתכם איזו פעולת AI תרצו ליצור, לאיזה מנוע ומודל מיועדת המשימה, ומה הכיוון האקדמי. הוא יפיק פלט מדויק וחוקי (כמו קובץ CSV או שורה תקינה) שתוכלו להדביק ישירות לגיליון 'ניהול_פרומטים_מותאמים'.</p>
+                        </div>
+                        <div class="bg-indigo-900/50 p-5 rounded-xl border border-indigo-500/30">
+                            <div class="font-bold text-lg mb-2 text-indigo-200">מצב 2: בניית או עדכון עץ תגיות</div>
+                            <p class="text-sm text-indigo-100/80 mb-3">צריכים אוסף תגיות מותאם למחקר (למשל, למדעי החברה או ביולוגיה)? ה-GPTS יכול לייצר עבורכם קבוצות תגיות במבנה היררכי מוכן (שמופרד בפסיק-נקודה), שנטען ישירות לאפליקציה.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6 mb-8 text-sm">
+                        <div>
+                            <div class="font-bold text-emerald-400 mb-2">✅ מתי להשתמש בו?</div>
+                            <ul class="list-disc list-inside text-indigo-100 space-y-1">
+                                <li>כשרוצים ליצור שורת פרומפט חדשה ולקבל ניסוח אקדמי מעולה.</li>
+                                <li>כאשר צריך לחדד הוראות ולעדכן שורות באופן מרוכז.</li>
+                                <li>כשיש צורך בעץ תגיות חדש המותאם לז'רגון של תחום המחקר שלכם.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-red-400 mb-2">❌ מתי לא להשתמש בו?</div>
+                            <ul class="list-disc list-inside text-indigo-100 space-y-1">
+                                <li>הוא לא נועד לתרגם ציטוטים אמיתיים בזמן הקריאה.</li>
+                                <li>הוא אינו שומר את היסטוריית הפתקים שלכם.</li>
+                                <li>הוא לא מהווה תחליף למסך הראשי של המערכת ב-Google Sheets.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-6 border-t border-white/10">
+                        <a href="https://chatgpt.com/g/g-69d1262639788191997d5228cf0c1d7f-tsytvtym-prvmtym-api-ai-ltblh" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:scale-105 text-lg">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.379.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.164 22 16.418 22 12c0-5.523-4.477-10-10-10z"></path></svg>
+                            מעבר ל-GPTS לעיצוב פרומפטים ותגיות
+                        </a>
+                        <p class="mt-3 text-sm text-indigo-300">פתיחת הקישור תעביר אתכם לחלון חדש לממשק ChatGPT.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Don't Delete -->
+            <section id="dont-delete" class="content-section">
+                <h2 class="text-2xl font-bold mb-4 text-red-700 flex items-center gap-2">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    אזהרה: מה לא למחוק בגיליון?
+                </h2>
+                <div class="status-box status-error">
+                    <svg class="status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    <div>
+                        <h4 class="font-bold mb-1">סכנה לשבירת המערכת</h4>
+                        <p class="text-sm">קובץ ה-Google Sheets שיושב ברקע מכיל מספר גיליונות מערכת המספקים תשתית לאפליקציה (כמו טבלאות הגדרות ומסד נתונים). שמותיהם מהווים חלק מהקוד. <strong>אין לשנות את שמם, ויש להימנע ממחיקתם בכל מחיר.</strong> אם אינם נחוצים בעין, פשוט הסתירו אותם דרך פעולת Hide sheet בגוגל.</p>
+                        
+                        <div class="mt-4 grid sm:grid-cols-2 gap-4">
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">ניהול_פרומטים_מותאמים</div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">גיבוי_פרומטים</div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">כותרות_מאמרים</div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">אוספי_תגיות</div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">הגדרות_תגיות</div>
+                            <div class="bg-red-50 p-3 rounded border border-red-200 font-mono text-sm text-center text-red-900">סיכום_פלט_כללי</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Troubleshooting -->
+            <section id="troubleshooting" class="content-section bg-slate-50 border-slate-200">
+                <h2 class="text-2xl font-bold mb-6 text-slate-800">פתרון בעיות נפוצות (Q&A)</h2>
+                
+                <div class="space-y-3">
+                    <div class="qa-box shadow-sm">
+                        <div class="qa-question">למה ה-AI מסרב לעבוד או מציג שגיאת התחברות?</div>
+                        <div class="qa-answer text-sm border-t border-slate-100">
+                            לרוב זו שגיאה בהזנת המפתח ב-Script Properties. יש לוודא שהשם הוא <code class="code-snippet">AI_MAIN_BLOCK_API_KEY</code> ללא שגיאות הקלדה או רווחים. כדאי גם לבדוק שיש לכם יתרת שימוש (Credit) זמינה בחשבון ה-API שיצרתם מול הספק.
+                        </div>
+                    </div>
+                    
+                    <div class="qa-box shadow-sm">
+                        <div class="qa-question">למה המערכת מתריעה שיש "בעיה בטבלת הפרומפטים"?</div>
+                        <div class="qa-answer text-sm border-t border-slate-100">
+                            זה מעיד על עריכה לא חוקית שהתבצעה בגיליון "ניהול_פרומטים_מותאמים" (למשל מחיקת עמודה נדרשת או טעות בשם מודל). במצב זה ניתן להשתמש במסך בדיקת המערכת כדי לאתר היכן טמונה הבעיה, או לשחזר מתוך גיליון הגיבוי.
+                        </div>
+                    </div>
+
+                    <div class="qa-box shadow-sm">
+                        <div class="qa-question">העליתי קובץ PDF אבל בעת הפעלת "ייבוא" הציטוט לא אותר, מה עושים?</div>
+                        <div class="qa-answer text-sm border-t border-slate-100">
+                            מנגנון חיפוש הציטוטים נשען על קריאת טקסט מובנית. אם איכות ה-OCR של ה-PDF ירודה, או שיש מעברי שורות שבורים, המערכת עלולה להתקשות לאתר את הרצף. במקרה זה, מומלץ להקליד ידנית את הציטוט או לתקן את ההדבקה.
+                        </div>
+                    </div>
+
+                    <div class="qa-box shadow-sm">
+                        <div class="qa-question">מתי אני באמת חייב להשתמש במפתח של Gemini (Google AI Studio)?</div>
+                        <div class="qa-answer text-sm border-t border-slate-100">
+                            בלוק הייבוא המאפשר זיהוי תמונה וחילוץ מרקרים דורש יכולות Vision חזקות ומשתלמות שמציע Gemini. הבלוק הראשי המבוסס טקסט ותרגום (שמשתמש לרוב ב-OpenAI) לא בנוי לפעולות הראייה הללו. לפיכך, מומלץ להזין את המפתח של Gemini כדי ליהנות מהיכולת הזו.
+                        </div>
+                    </div>
+
+                    <div class="qa-box shadow-sm">
+                        <div class="qa-question">מה עושים אם לחצתי בטעות "Back to safety" באזהרת גוגל?</div>
+                        <div class="qa-answer text-sm border-t border-slate-100">
+                            הפעילו את המערכת מחדש מתוך התפריט, ובתהליך ההרשאות זכרו ללחוץ על <strong>Advanced</strong> (מתקדם), ואז על קישור ההמשך <strong>Go to Project</strong> כדי לאשרר את ההרשאות החסרות לפרויקט הפרטי שלכם.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Official Links -->
+            <section id="links" class="content-section">
+                <h2 class="text-2xl font-bold mb-4">קישורים רשמיים לעזרה נוספת</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">ניהול מפתחות AI</h4>
+                        <ul class="space-y-2 text-sm text-blue-600">
+                            <li><a href="https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key" target="_blank" class="hover:underline">הפקת API key ב-OpenAI</a></li>
+                            <li><a href="https://ai.google.dev/aistudio" target="_blank" class="hover:underline">הפקת API key ב-Google AI Studio</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-2 border-b pb-1">מערכות Google</h4>
+                        <ul class="space-y-2 text-sm text-blue-600">
+                            <li><a href="https://developers.google.com/apps-script/guides/properties" target="_blank" class="hover:underline">הסבר טכני על Script Properties</a></li>
+                            <li><a href="https://support.google.com/docs/answer/49114?hl=iw" target="_blank" class="hover:underline">יצירת עותקים ב-Google Sheets</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Infographic -->
+            <section id="infographic" class="mt-12">
+                <div class="text-center mb-4">
+                    <h3 class="font-bold text-slate-500 uppercase tracking-widest text-sm">סיכום ויזואלי של התהליך</h3>
+                </div>
+                <div class="infographic-container shadow-2xl">
+                    <iframe src="https://drive.google.com/file/d/1B2yWyOP22e5zzWV666KynZdmSeEjwKX_/preview" allow="autoplay" title="אינפוגרפיקה מסכמת"></iframe>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <footer class="bg-slate-900 text-slate-400 py-10 mt-auto border-t-4 border-blue-600">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h4 class="text-xl font-bold text-slate-200 mb-2">מערכת הציטוטים ופתקי המחקר המבוססת AI</h4>
+            <p class="text-sm max-w-lg mx-auto leading-relaxed">מדריך מלווה למערכת הציטוטים והפתקים – מותאם במלואו למבנה המערכת ולממשק הנוכחי.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for sidebar links
+        document.querySelectorAll('.toc-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 30,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer to highlight active TOC link during scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.toc-link');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -60% 0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
